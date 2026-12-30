@@ -221,5 +221,74 @@ namespace Generic
     }
     #endregion
 
+    #region Q17
+    //Q17: What is the difference between covariance and contravariance?
+    //Covariance uses the out keyword and allows converting from a more derived type to a less derived type.
+    //Contravariance uses the in keyword and allows converting from a less derived type to a more derived type
+    #endregion
 
+    #region Q18
+    //Q18: How do static members work in generic types?
+    //Static members in generic classes belong to the type itself, not to objects
+    //Each closed generic type has its own separate static members
+    class Counter<T>
+    {
+        public static int Count = 0;
+    }
+    #endregion
+
+
+    #region Q19
+    //Q19: How can you inherit from a generic class?
+    //A class can inherit from a generic class by specifying the type parameter when inheriting
+    class BaseClass<T>
+    {
+        public T Value;
+    }
+
+    class DerivedClass : BaseClass<int>
+    {
+    }
+    #endregion
+    #region Q20
+    //Q20: Complete Exercise - Create a generic Cache<TKey, TValue>with Add, Get, Remove, Contains, and expiration support
+
+    class Cache<TKey, TValue>
+    {
+        private Dictionary<TKey, (TValue Value, DateTime Expiry)> items
+            = new Dictionary<TKey, (TValue, DateTime)>();
+
+        public void Add(TKey key, TValue value, int seconds)
+        {
+            items[key] = (value, DateTime.Now.AddSeconds(seconds));
+        }
+
+        public TValue Get(TKey key)
+        {
+            if (Contains(key))
+                return items[key].Value;
+
+            return default(TValue);
+        }
+
+        public void Remove(TKey key)
+        {
+            items.Remove(key);
+        }
+
+        public bool Contains(TKey key)
+        {
+            if (!items.ContainsKey(key))
+                return false;
+
+            if (DateTime.Now > items[key].Expiry)
+            {
+                items.Remove(key);
+                return false;
+            }
+
+            return true;
+        }
+    }
+    #endregion
 }
