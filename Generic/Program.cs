@@ -13,7 +13,18 @@
 
             
         }
-    
+        #region Q4
+        //Q4: What is a generic method? Write Swap<T> method
+        // generic method is a method that can work with different data types using a type parameter.
+        static void Swap<T>(ref T a, ref T b)
+        {
+            T temp = a;
+            a = b;
+            b = temp;
+        }
+
+
+        #endregion
 
     }
 
@@ -39,4 +50,26 @@
     }
     #endregion
 
-}
+    #region Q3
+    //Q3:What are multiple type parameters? Write Pair<TKey,TValue>
+    //Multiple type parameters mean using more than one type parameter in a generic class.
+    class Pair<TKey, TValue>
+    {
+        public TKey Key;
+        public TValue Value;
+
+        public Pair(TKey key, TValue value)
+        {
+            Key = key;
+            Value = value;
+        }
+    }
+    #endregion
+
+
+
+   
+
+
+
+  }
