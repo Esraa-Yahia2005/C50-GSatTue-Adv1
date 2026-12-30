@@ -90,7 +90,53 @@
     #endregion
 
 
+    #region Q7
+    //Q7: What is the 'struct' constraint? Write an example.
+    //The struct constraint specifies that the type parameter must be a value type, such as int, double, or bool.
+    class MyClass<T> where T : struct
+    {
+        public T Value;
+    }
+
+    #endregion
+
+    #region Q8
+    //Q8: What is the 'class' constraint? Write an example.
+    //The class constraint specifies that the type parameter must be a reference type, such as string or a class
+
+    class MyClass2<T> where T : class
+    {
+        public T Value;
+    }
+    #endregion
+
+    #region Q9
+    //Q9: What is the 'new()' constraint? Write an example.
+    //The new() constraint specifies that the type parameter must have a public parameterless constructor.
+    class MyClass3<T> where T : new()
+    {
+        public T Create()
+        {
+            return new T();
+        }
+    }
 
 
+    #endregion
+
+    #region Q10
+    //Q10: What is the interface constraint? Write an example.
+    //An interface constraint specifies that the type parameter must implement a specific interface.
+
+    interface ITest
+    {
+        void Display();
+    }
+
+    class MyClass4<T> where T : ITest
+    {
+        public T Value;
+    }
+    #endregion
 
 }
