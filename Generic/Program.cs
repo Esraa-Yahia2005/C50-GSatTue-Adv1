@@ -1,4 +1,5 @@
-﻿namespace Generic
+﻿using System.Collections.Generic;
+namespace Generic
 {
     internal class Program
     {
@@ -175,6 +176,50 @@
 
     #endregion
 
+    #region Q14
+    //Q14: Write a SafeList<T> that returns default when the index is invalid
+    class SafeList<T>
+    {
+        private List<T> items = new List<T>();
 
+        public void Add(T item)
+        {
+            items.Add(item);
+        }
 
+        public T Get(int index)
+        {
+            if (index < 0 || index >= items.Count)
+                return default(T);
+
+            return items[index];
+        }
     }
+
+    #endregion
+
+    #region Q15
+    //Q15: What is covariance? Explain the 'out' keyword.
+    //Covariance allows using a more derived type instead of a less derived type
+    //The out keyword is used in generic interfaces and delegates to allow this conversion
+
+    interface IProducer<out T>
+    {
+        T Get();
+    }
+
+    #endregion
+
+    #region Q16
+    //Q16: What is contravariance? Explain the 'in' keyword
+    //Contravariance allows using a less derived type instead of a more derived type
+    //The in keyword is used in generic interfaces and delegates to allow this conversion
+
+    interface IConsumer<in T>
+    {
+        void Set(T item);
+    }
+    #endregion
+
+
+}
