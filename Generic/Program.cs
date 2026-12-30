@@ -26,6 +26,20 @@
 
         #endregion
 
+        #region Q5
+        //Q5: Write a generic method FindMax<T> that finds maximum value
+        static T FindMax<T>(T a, T b) where T : IComparable<T>
+        {
+            if (a.CompareTo(b) > 0)
+                return a;
+            else
+                return b;
+        }
+
+
+        #endregion
+
+
     }
 
 
@@ -66,10 +80,17 @@
     }
     #endregion
 
+    #region Q6
+    //Q6: What is a generic interface? Write IRepository<T>.
+    interface IRepository<T>
+    {
+        void Add(T item);
+        T Get(int id);
+    }
+    #endregion
 
 
-   
 
 
 
-  }
+}
