@@ -40,6 +40,17 @@
         #endregion
 
 
+        #region Q13
+        //Q13: What does the 'default' keyword do in generics?
+        //The default keyword returns the default value of a type. For example, 0 for int and null for reference types
+        static T GetDefault<T>()
+        {
+            return default(T);
+        }
+
+        #endregion
+
+
     }
 
 
@@ -139,4 +150,31 @@
     }
     #endregion
 
-}
+
+    #region Q11
+    //Q11: What is the base class constraint? Write an example
+    //base class constraint specifies that the type parameter must inherit from a specific base class
+
+    class Animal
+    {
+    }
+
+    class MyClass5<T> where T : Animal
+    {
+        public T Value;
+    }
+    #endregion
+
+    #region Q12
+    //Q12: How do you apply multiple constraints? Write an example
+    //Multiple constraints mean applying more than one condition to a generic type parameter
+    class MyClass6<T> where T : class, ITest, new()
+    {
+        public T Value;
+    }
+
+    #endregion
+
+
+
+    }
